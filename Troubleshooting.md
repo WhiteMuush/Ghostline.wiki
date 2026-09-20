@@ -91,6 +91,19 @@ Output paths are **relative to the directory you launched `ghostline.sh` from**.
 
 ---
 
+## nmap says "Couldn't open a raw socket"
+
+You are almost certainly inside the **rootless** podman box (the default on
+Fedora, Bazzite and similar hosts). The container is granted `NET_RAW`, but the
+capability is ineffective over the host's network namespace, so raw-socket
+scans cannot open a socket, even as root inside the box.
+
+Ghostline handles this automatically: nmap falls back to an unprivileged TCP
+connect scan. For a real SYN scan or OS detection, run the toolkit natively on
+a Debian/Kali host, or use a rootful container.
+
+---
+
 ## Still stuck
 
 - Re-read [Installation](Installation) for what each tool needs.
