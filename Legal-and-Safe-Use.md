@@ -20,7 +20,7 @@ Unauthorized scanning or enumeration can violate computer-misuse laws (e.g. the 
 
 **These actions are noisy and intrusive.** Active enumeration, secretsdump and the vulnerability scan generate clear, loggable signals on the target. Run them only within an authorized window.
 
-**Credentials in the process list.** CrackMapExec, secretsdump and adidnsdump receive the password as a command-line argument. While the tool runs, that password is visible to other local users via `ps` / `/proc`. Therefore:
+**Credentials in the process list.** NetExec, secretsdump and adidnsdump receive the password as a command-line argument. While the tool runs, that password is visible to other local users via `ps` / `/proc`. Therefore:
 
 - run Ghostline only on hosts you control and trust;
 - avoid shared/multi-user attack boxes when handling real credentials.

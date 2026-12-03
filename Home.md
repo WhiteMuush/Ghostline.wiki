@@ -14,7 +14,7 @@
 | [Getting Started](Getting-Started) | First launch, menu navigation, a complete first run. |
 | [Configuration](Configuration) | Setting target, domain, credentials and output directory. |
 | [Passive Enumeration](Passive-Enumeration) | Nmap, enum4linux-ng, rpcclient, ldapsearch, dnsrecon. |
-| [Active Enumeration](Active-Enumeration) | BloodHound, CrackMapExec, adidnsdump, GetNPUsers, ridenum. |
+| [Active Enumeration](Active-Enumeration) | BloodHound, NetExec (nxc), adidnsdump, GetNPUsers, RID brute force. |
 | [Special Actions](Special-Actions) | Auto workflow, SMB vuln scan, secretsdump, results viewer. |
 | [Output & Results](Output-and-Results) | Directory layout and how to import findings. |
 | [Troubleshooting](Troubleshooting) | Common errors and fixes. |
@@ -48,6 +48,6 @@ Then: **[1] Configuration** to set the target → **[2] Passive** or **[3] Activ
 
 ## Design
 
-Ghostline is intentionally a thin, transparent wrapper. It does not reinvent any tool, it calls the real binaries (`nmap`, `bloodhound-python`, `secretsdump.py`, …) with sensible AD-focused flags and tees their output to disk. If a tool is missing, the relevant menu entry warns you and tells you how to install it instead of failing silently.
+Ghostline is intentionally a thin, transparent wrapper. It does not reinvent any tool, it calls the real binaries (`nmap`, `bloodhound-python`, `impacket-secretsdump`, …) with sensible AD-focused flags and tees their output to disk. If a tool is missing, the relevant menu entry warns you and tells you how to install it instead of failing silently.
 
 For the codebase layout and how to plug in a new tool, see [`docs/ARCHITECTURE.md`](https://github.com/WhiteMuush/Ghostline/blob/main/docs/ARCHITECTURE.md) and [`docs/ADDING_A_TOOL.md`](https://github.com/WhiteMuush/Ghostline/blob/main/docs/ADDING_A_TOOL.md) in the repository.

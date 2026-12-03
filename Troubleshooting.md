@@ -40,7 +40,7 @@ Then re-run `sudo ./install.sh`.
 
 ## "This script must be run as root"
 
-`install.sh` needs root to install packages and create symlinks:
+`install.sh` needs root to install the Debian packages:
 
 ```bash
 sudo ./install.sh
@@ -50,24 +50,23 @@ sudo ./install.sh
 
 ---
 
-## CrackMapExec / NetExec not detected
+## NetExec (nxc) not detected
 
-Ghostline accepts `crackmapexec`, `cme` or `nxc`. If none resolve:
+Ghostline uses `nxc`. If it does not resolve, install the pinned spec from box.conf:
 
 ```bash
-pipx install crackmapexec      # or
-pipx install netexec           # provides nxc
+pipx install 'git+https://github.com/Pennyw0rth/NetExec@v1.5.1'
 pipx ensurepath && source ~/.bashrc
 ```
 
 ---
 
-## Impacket scripts not found (secretsdump, GetNPUsers)
+## Impacket commands not found (impacket-secretsdump, impacket-GetNPUsers)
 
-Ghostline accepts both `secretsdump.py` / `GetNPUsers.py` and the apt `impacket-*` names. If neither resolves:
+Ghostline uses the `impacket-*` command names. If they do not resolve:
 
 ```bash
-pipx install impacket
+pipx install 'impacket==0.13.1'
 source ~/.bashrc
 ```
 

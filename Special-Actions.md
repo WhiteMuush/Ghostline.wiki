@@ -44,10 +44,10 @@ Needs target. Results saved in all Nmap formats as `smb_vulns.*`. A quick check 
 ⚠️ **Requires privileged (administrative) credentials.** Uses Impacket's secretsdump to extract password hashes and secrets from the target.
 
 ```bash
-secretsdump.py <domain>/<user>:<pass>@<target> | tee secrets.txt
+impacket-secretsdump <domain>/<user>:<pass>@<target> | tee secrets.txt
 ```
 
-Needs target, domain and credentials. Resolves `secretsdump.py` or `impacket-secretsdump`. Returns NTLM hashes (SAM/NTDS), LSA secrets and cached credentials, the dumped hashes feed pass-the-hash or offline cracking (`hashcat -m 1000`).
+Needs target, domain and credentials. Returns NTLM hashes (SAM/NTDS), LSA secrets and cached credentials, the dumped hashes feed pass-the-hash or offline cracking (`hashcat -m 1000`).
 
 > Only run this once you hold administrative rights on the target and have explicit authorization. Hash material is highly sensitive, store `secrets.txt` accordingly and delete it when the engagement closes. See [Legal & Safe Use](Legal-and-Safe-Use).
 

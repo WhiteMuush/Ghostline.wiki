@@ -4,7 +4,7 @@
 
 ```
 [1]  BloodHound Collection
-[2]  CrackMapExec (Full Enum)
+[2]  NetExec (Full Enum)
 [3]  AD DNS Dump
 [4]  GetNPUsers (ASREPRoast)
 [5]  RID Enumeration
@@ -26,16 +26,18 @@ Needs target, domain and credentials. Produces JSON (zipped) that you import int
 
 ---
 
-## [2] CrackMapExec
+## [2] NetExec (nxc)
 
-Authenticated SMB enumeration of shares and users. Ghostline auto-detects `crackmapexec`, `cme` or `nxc` (NetExec).
+Authenticated SMB enumeration of shares and users, through NetExec (`nxc`).
 
 ```bash
-<cme> smb <target> -u <user> -p <pass> --shares   # → cme_shares.txt
-<cme> smb <target> -u <user> -p <pass> --users    # → cme_users.txt
+nxc smb <target> -u <user> -p <pass> --shares   # → nxc_shares.txt
+nxc smb <target> -u <user> -p <pass> --users    # → nxc_users.txt
 ```
 
 Needs target and credentials (domain optional). The shares output shows what your account can read/write; the users output enumerates domain accounts. A fast way to confirm a credential works and see what it unlocks.
+
+Command line: `./ghostline.sh active cme --target <t> --user <u>`.
 
 ---
 
@@ -57,22 +59,27 @@ Needs target, domain and credentials. `-r` resolves records that are not directl
 Finds accounts with Kerberos pre-authentication disabled and requests their AS-REP hashes for offline cracking.
 
 ```bash
-GetNPUsers.py <domain>/ -dc-ip <target> -no-pass | tee asreproast.txt
+impacket-GetNPUsers <domain>/ -dc-ip <target> -no-pass | tee asreproast.txt
 ```
 
-Needs target and domain. Uses `-no-pass`, so it can run **without** credentials (it queries the null-session-readable set). Resolves `GetNPUsers.py` or `impacket-GetNPUsers`. Any hash returned can be cracked offline with hashcat (`-m 18200`).
+Needs target and domain. Uses `-no-pass`, so it can run **without** credentials (it queries the null-session-readable set). Any hash returned can be cracked offline with hashcat (`-m 18200`).
 
 ---
 
 ## [5] RID Enumeration
 
-RID cycling to enumerate domain users by brute-forcing RIDs.
+RID brute force to enumerate domain users, through NetExec (`nxc --rid-brute`).
 
 ```bash
-ridenum <target> 500 10000 | tee ridenum.txt
+nxc smb <target> -u <user> -p <pass> --rid-brute | tee rids.txt
 ```
 
-Needs target only. Walks RIDs from 500 to 10000 to recover account names, effective even where direct user enumeration is blocked but the SAM-R interface answers RID lookups.
+Needs target and credentials. Walks RIDs to recover account names, effective even
+where direct user enumeration is blocked but the SAM-R interface answers RID
+lookups. (Earlier versions shipped a separate `ridenum` tool; NetExec now covers
+this, so there is one less tool to install.)
+
+Command line: `./ghostline.sh active ridenum --target <t> --user <u>`.
 
 ---
 

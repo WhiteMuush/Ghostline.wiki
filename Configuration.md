@@ -49,7 +49,7 @@ Password: ********     (typed silently, not echoed)
 
 The password prompt does not echo characters. Credentials are needed for the whole **Active Enumeration** menu and for **secretsdump**. Passive modules ignore them.
 
-> **Process-list exposure.** Tools like CrackMapExec, secretsdump and adidnsdump receive the password as a command-line argument, so it is briefly visible to other local users via `ps`/`/proc` while the tool runs. Only run Ghostline on hosts you trust. See [Legal & Safe Use](Legal-and-Safe-Use).
+> **Process-list exposure.** Tools like NetExec, secretsdump and adidnsdump receive the password as a command-line argument, so it is briefly visible to other local users via `ps`/`/proc` while the tool runs. Only run Ghostline on hosts you trust. See [Legal & Safe Use](Legal-and-Safe-Use).
 
 ---
 
@@ -80,7 +80,7 @@ The directory is created automatically the first time any module writes to it (y
 | LDAP search | ✅ | ✅ | — |
 | DNS enumeration | ✅ | ✅ | — |
 | BloodHound, adidnsdump | ✅ | ✅ | ✅ |
-| CrackMapExec | ✅ | — | ✅ |
+| NetExec (nxc) | ✅ | — | ✅ |
 | GetNPUsers | ✅ | ✅ | — (uses `-no-pass`) |
 | RID enumeration | ✅ | — | — |
 | secretsdump | ✅ | ✅ | ✅ |

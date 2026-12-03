@@ -1,14 +1,16 @@
 # Installation
 
-Ghostline targets **Debian, Ubuntu and Kali Linux**. The bundled installer pulls every supported tool; you can also install manually if you prefer to control each dependency.
+Ghostline targets **Debian, Ubuntu and Kali Linux**. One file, `box.conf`, lists
+every tool it needs; `install.sh` reads that list, and so does the RedZone box.
+Both installs therefore match.
 
 ---
 
 ## Prerequisites
 
 - A Debian-family Linux (Kali recommended, it ships most tools already).
-- `git`, `bash` (4.x+), and `sudo` / root access for `install.sh`.
-- Internet access to clone GitHub-hosted tools and install Python packages.
+- `git`, `bash` (4.x+), `pipx`, and `sudo` / root for the Debian packages.
+- Internet access to install the Python tools.
 
 ---
 
@@ -22,79 +24,72 @@ chmod +x ghostline.sh
 
 ---
 
-## 2. Run the installer (recommended)
+## 2. Run the installer
 
 ```bash
 sudo ./install.sh
 ```
 
-The installer is idempotent, re-running it updates already-cloned tools with `git pull --ff-only` instead of failing. It performs, in order:
+It reads `box.conf` and installs, in order:
 
-1. **Cleans broken apt repositories** (known-bad WineHQ / zara entries) so `apt update` does not abort.
-2. **Installs base packages** via apt: `git`, `python3`, `python3-pip`, `python3-venv`, `pipx`, `samba` / `samba-common-bin` / `smbclient`, an LDAP utils package, `nmap`, `dnsrecon`, `dnsenum`, `curl`, `wget`, and build headers (`build-essential`, `libsasl2-dev`, `libldap2-dev`, `libssl-dev`).
-3. **Installs the security tools** (see table below).
-4. **Configures `PATH`** so `~/.local/bin` and `/root/.local/bin` are reachable from your shell.
-5. **Prints a summary** showing the resolved path of each tool.
+1. **Debian packages** (`packages=`) with apt: `nmap`, `dnsrecon`, `ldap-utils`
+   (`ldapsearch`), `samba-common-bin`, `smbclient` (`rpcclient`).
+2. **Python tools** (`pipx=`), each pinned and installed in its own virtual
+   environment with pipx, away from the system Python: Impacket, bloodhound-python,
+   adidnsdump, NetExec (`nxc`), enum4linux-ng.
 
-After it finishes, reload your shell so the new `PATH` takes effect:
+A pinned spec is either `name==version` (from PyPI) or `git+https://host/repo@tag`.
+An unpinned spec is refused, and a failed install stops immediately naming the
+tool. Nothing is cloned by hand and nothing touches the system Python.
+
+Preview the actions without changing anything:
 
 ```bash
-source ~/.bashrc
-# or open a new terminal
+./install.sh --dry-run
 ```
 
 ---
 
-## What gets installed and where
+## What gets installed
 
-| Tool | Source | Installed to |
-|------|--------|--------------|
-| enum4linux-ng | GitHub (cddmp) | `/opt/enum4linux-ng` → symlink `/usr/local/bin/enum4linux-ng` |
-| CrackMapExec | apt, fallback pipx | system path or `~/.local/bin` |
-| adidnsdump | GitHub (dirkjanm) + pip | `~/.local/bin/adidnsdump` |
-| BloodHound.py | pipx, fallback pip | `~/.local/bin/bloodhound-python` |
-| ridenum | GitHub (TrustedSec) | `/opt/ridenum` → symlink `/usr/local/bin/ridenum` |
-| Impacket | pipx, fallback pip | `secretsdump.py`, `GetNPUsers.py`, … |
-| Kerbrute | GitHub release binary | `/opt/kerbrute` → symlink `/usr/local/bin/kerbrute` |
-| ldapdomaindump | pip | `~/.local/bin/ldapdomaindump` |
-| nmap, rpcclient, ldapsearch, dnsrecon | apt | system path |
+| Tool | Source (box.conf) | Command |
+|------|-------------------|---------|
+| nmap, dnsrecon, ldapsearch, rpcclient, smbclient | `packages=` (apt) | system path |
+| Impacket | `pipx=` `impacket==…` | `impacket-GetNPUsers`, `impacket-secretsdump` |
+| bloodhound-python | `pipx=` `bloodhound==…` | `bloodhound-python` |
+| adidnsdump | `pipx=` `adidnsdump==…` | `adidnsdump` |
+| NetExec | `pipx=` `git+…/NetExec@tag` | `nxc` (also RID brute force) |
+| enum4linux-ng | `pipx=` `git+…/enum4linux-ng@tag` | `enum4linux-ng` |
 
-> The clone destination (`/opt` by default) can be overridden by exporting `GHOSTLINE_TOOLS_DIR` before running the installer, e.g. `sudo GHOSTLINE_TOOLS_DIR=/usr/local/src ./install.sh`.
+To add or change a tool, edit `box.conf` (see
+[Adding a tool](https://github.com/WhiteMuush/Ghostline/blob/main/docs/ADDING_A_TOOL.md)),
+not `install.sh`.
 
 ---
 
-## 3. Manual installation (optional)
-
-If you would rather not run the bundled installer:
+## Manual installation (optional)
 
 ```bash
-# Debian / Ubuntu / Kali base packages
 sudo apt update
-sudo apt install -y \
-    nmap samba-common-bin ldap-utils dnsrecon \
-    python3 python3-pip pipx
+sudo apt install -y nmap dnsrecon ldap-utils samba-common-bin smbclient pipx
 
-# Python tools
-pipx install crackmapexec      # or: pipx install netexec
-pipx install bloodhound
-pipx install impacket
-
-# GitHub-hosted tools
-git clone https://github.com/cddmp/enum4linux-ng.git /opt/enum4linux-ng
-git clone https://github.com/dirkjanm/adidnsdump.git  /opt/adidnsdump
-git clone https://github.com/trustedsec/ridenum.git   /opt/ridenum
+pipx install 'impacket==0.13.1'
+pipx install 'bloodhound==1.9.0'
+pipx install 'adidnsdump==1.5.0'
+pipx install 'git+https://github.com/Pennyw0rth/NetExec@v1.5.1'
+pipx install 'git+https://github.com/cddmp/enum4linux-ng@v1.3.9'
 ```
 
-Ghostline resolves several tool aliases automatically, for CrackMapExec it accepts `crackmapexec`, `cme` **or** `nxc` (NetExec); for Impacket scripts it accepts both the `*.py` names and the `impacket-*` apt names. So either flavor works without extra configuration.
+Use the exact pins from `box.conf` so your install matches the project.
 
 ---
 
 ## Verifying the install
 
-Launch the menu and open **[4] Special Actions → [4] View Results**, or simply confirm a tool resolves:
-
 ```bash
-command -v nmap bloodhound-python secretsdump.py enum4linux-ng
+command -v nmap bloodhound-python impacket-secretsdump enum4linux-ng nxc
 ```
 
-Missing tools are not fatal, each menu entry checks for its binary at runtime and prints an install hint if it is absent. See [Troubleshooting](Troubleshooting) if something does not resolve after `source ~/.bashrc`.
+Missing tools are not fatal: each command checks for its binary and, if it is
+absent, prints `is missing: add it to box.conf`. See
+[Troubleshooting](Troubleshooting) if something does not resolve.

@@ -23,11 +23,11 @@ ad_enum_20231220_143022/
 ├── rpcclient.txt          RPC null-session results
 ├── ldap.txt               Anonymous LDAP query results
 ├── dnsrecon.txt           DNS records
-├── cme_shares.txt         CrackMapExec shares
-├── cme_users.txt          CrackMapExec users
+├── nxc_shares.txt         NetExec shares
+├── nxc_users.txt          NetExec users
 ├── dns.csv                AD-integrated DNS dump (adidnsdump)
 ├── asreproast.txt         AS-REP roastable accounts + hashes
-├── ridenum.txt            RID-cycling enumeration
+├── rids.txt               RID brute force (nxc)
 ├── smb_vulns.nmap         SMB vulnerability scan
 ├── secrets.txt            Domain secrets / NTLM hashes
 └── *.json                 BloodHound data (zipped)
